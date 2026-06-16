@@ -1,0 +1,19 @@
+column,label,group,n_present,n_missing,fill_rate,missing_pct,distinct,severity
+capacity_n,Bed capacity,Capacity,2516,7572,0.2494,75.06,311,bad
+recency_date,Last-updated date,Provenance,3531,6557,0.35,65.0,860,bad
+numberDoctors_n,Doctor count,Capacity,3628,6460,0.3596,64.04,165,bad
+yearEstablished_n,Year established,Capacity,4775,5313,0.4733,52.67,141,bad
+equipment,Equipment (text),Clinical,7683,2405,0.7616,23.84,6891,warn
+email,Email,Contact,8570,1518,0.8495,15.05,8065,warn
+procedure,Procedures (text),Clinical,9218,870,0.9138,8.62,8814,good
+phone_numbers,Phone,Contact,9747,341,0.9662,3.38,9728,good
+pincode,Pincode,Location,9929,159,0.9842,1.58,3022,good
+capability,Capabilities (text),Clinical,9947,141,0.986,1.4,9920,good
+lon,Longitude,Location,9964,124,0.9877,1.23,9790,good
+lat,Latitude,Location,9964,124,0.9877,1.23,9885,good
+source_urls,Source URLs,Provenance,9970,118,0.9883,1.17,9959,good
+specialties,Specialties (list),Clinical,9972,116,0.9885,1.15,9662,good
+name,Facility name,Identity,10023,65,0.9936,0.64,9530,good
+address_city,City,Location,10024,64,0.9937,0.63,1642,good
+address_stateOrRegion,State / region,Location,10025,63,0.9938,0.62,253,good
+websites,Website,Contact,10027,61,0.994,0.6,10008,good

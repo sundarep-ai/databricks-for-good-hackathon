@@ -1,0 +1,5 @@
+# Local scoring + profiling pipeline (final/pipeline).
+# Python 3.10+; run modules with `python -m src.<module>` from final/pipeline.
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+.venv/
+venv/
+
+# Python virtual env shipped with the workspace (not source)
+hack/
+
+# Node / frontend deps (regenerate with `npm install`)
+node_modules/
+
+# Databricks local sync state
+.databricks/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,14 @@
+metric,label,value,unit,severity,group,description
+readiness_score,Dataset readiness,73.61,/100,good,headline,"Planning usability: coherence, evidence, non-disputed claims, critical-field completeness and issue burden (higher = better)."
+review_burden,Review burden,43.33,/100,warn,headline,"Human work remaining: flagged-record share, high-severity rate and disputed / unevidenced claims (lower = better)."
+total_facilities,Facilities profiled,10077.0,,good,headline,Distinct facility records in the dataset.
+total_claims,Capability claims,118376.0,,good,headline,"(facility, specialty) claims scored."
+pct_coherent,Coherent facilities,77.71,%,warn,headline,Share that look like one real place (coherence ≥ 0.5).
+merge_flagged,Likely merged records,2249.0,,bad,quality,Low-coherence facilities — probable entity-resolution failures.
+pct_disputed,Disputed claims,13.39,%,warn,quality,Claims whose evidence describes a different facility / contradictory geography.
+pct_no_evidence,Claims w/o evidence,40.38,%,warn,completeness,Specialties asserted with no supporting free-text evidence (tier 0).
+missing_geo,Missing coordinates,124.0,,good,completeness,Records with no usable latitude/longitude.
+future_dates,Corrupted dates,1.0,,good,quality,Records with a 'last updated' date in the future.
+struct_shifted,Schema-shifted rows,88.0,,bad,quality,Rows whose columns appear misaligned during ingestion.
+mean_coherence,Mean coherence,72.59,/100,good,quality,Average 'is this one place?' score.
+mean_trust,Mean claim trust,40.79,/100,good,quality,Average trust across all claims.

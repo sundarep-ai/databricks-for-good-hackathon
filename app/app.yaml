@@ -1,0 +1,48 @@
+# Bind to the platform-assigned port (Databricks Apps inject DATABRICKS_APP_PORT;
+# falls back to 8000 for local runs). Never hard-code the port.
+command: ["sh", "-c", "python -m uvicorn app:app --host 0.0.0.0 --port ${DATABRICKS_APP_PORT:-8000}"]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# App resources to add in the Databricks UI (Configure → + Add resource), with
+# the resource KEY shown in each `valueFrom` below:
+#   • SQL warehouse  → key `sql-warehouse`   (Genie + serving; Can use)
+#   • Database       → the Lakebase instance (Can connect & create)
+#   • Secret         → key `openai-api-key`   (your OpenAI key)
+# The app's service principal also needs CAN RUN on the Genie space.
+# ─────────────────────────────────────────────────────────────────────────────
+env:
+  - name: DB_CATALOG
+    value: "data_readiness"
+  - name: DB_SCHEMA
+    value: "desk"
+
+  # --- SQL warehouse (Delta source-of-truth reads + Genie execution) ----------
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+
+  # --- Lakebase Autoscaling (Postgres) serving layer --------------------------
+  # When set, the app serves the screen from Lakebase synced tables and writes
+  # reviewer_decisions to the native Lakebase table. Add the Lakebase/Postgres
+  # resource to the app → it auto-injects PGHOST/PGUSER/PGDATABASE/PGPORT/PGSSLMODE.
+  # The endpoint path (for minting OAuth db credentials) is NOT auto-injected, so
+  # set it here:
+  - name: LAKEBASE_ENDPOINT
+    value: "projects/readiness-pg/branches/production/endpoints/primary"
+  - name: LAKEBASE_DATABASE_NAME
+    value: "databricks_postgres"
+  - name: LAKEBASE_SCHEMA
+    value: "public"
+
+  # --- Chat agent (OpenAI) ----------------------------------------------------
+  - name: OPENAI_API_KEY
+    valueFrom: openai-api-key      # a Secret resource (recommended over a plaintext value)
+  - name: OPENAI_MODEL
+    value: "gpt-4.1"
+  - name: OPENAI_WEB_SEARCH_TYPE
+    value: "web_search"            # use "web_search_preview" if your model needs it
+  - name: GENIE_SPACE_ID
+    value: "01f169bc15131985bcb68d2d37a04db3"
+
+  # DATABRICKS_HOST + OAuth service-principal credentials are injected by the
+  # Apps runtime. For LOCAL dev: USE_MOCK=true reads the CSVs and skips Databricks;
+  # set OPENAI_API_KEY + GENIE_SPACE_ID in your shell to exercise the agent.

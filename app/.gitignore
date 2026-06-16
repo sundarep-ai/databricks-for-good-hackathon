@@ -1,0 +1,10 @@
+# Keep `databricks sync` lean — the app runtime only needs the Python files,
+# app.yaml, requirements.txt, and the BUILT frontend (frontend/dist).
+frontend/node_modules/
+frontend/src/
+frontend/index.html
+frontend/vite.config.*
+frontend/package*.json
+__pycache__/
+*.pyc
+.env
